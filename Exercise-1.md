@@ -77,3 +77,11 @@ Program Arguments:
 
 A Flume configuration can have properties for multiple flume agents, -n spoolingAgent is the agent to use from spoolingAgent.properties
 
+Execute the spoolingAgent configuration
+
+From a shell window copy data into the spool directory
+```
+cd /tmp/BigDataTechCon/
+cp /tmp/BigDataTechCon/data/crime_data_1.csv /tmp/BigDataTechCon/spool/.
+```
+
