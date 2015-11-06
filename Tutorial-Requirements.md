@@ -1,4 +1,3 @@
-## Tutorial
 ### Requirements
 - [x]  Linux environment.  All the work in here has been done on a laptop running Ubuntu in IntelliJ IDE.
 - [x]  Maven - both project are maven projects.
