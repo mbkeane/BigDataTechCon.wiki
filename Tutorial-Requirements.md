@@ -29,7 +29,6 @@ mvn install
 ```
 cd /tmp
 tar -xzvf ~/Downloads/kafka_2.10-0.8.2.2.tgz
-cd kafka_2.10-0.8.2.2
 ```
 
 - [x]  Download Hadoop from `http://www.apache.org/dyn/closer.cgi/hadoop/common/hadoop-2.7.1/hadoop-2.7.1.tar.gz`
@@ -38,4 +37,17 @@ cd /tmp
 tar -xzvf ~/Downloads/hadoop-2.7.1.tar.gz
 ```
 
-*NOTE* this tutorial is not meant to be an indepth study of Flume, Kafka or Camus.  For a better understanding of Flume and its use cases I recommend Steve Hoffman's [Apache Flume: Distributed Log Collection for Hadoop - Second Edition](http://www.amazon.com/Apache-Flume-Distributed-Collection-Hadoop/dp/1784392170/ref=sr_1_2?s=books&ie=UTF8&qid=1446338183&sr=1-2&keywords=flume).
+### Start up Zookeeper and Kafka Server.  
+Open a shell window for Zookeeper and a shell window for KafkaServer
+
+In the shell window for Zookeeper start Zookeeper
+```
+cd /tmp/kafka_2.10-0.8.2.2
+bin/zookeeper-server-start.sh config/zookeeper.properties
+```
+
+In the shell window for Kafka start KafkaServer
+```
+cd /tmp/kafka_2.10-0.8.2.2
+bin/kafka-server-start.sh config/server.properties
+```
