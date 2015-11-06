@@ -13,3 +13,4 @@ Flume wraps your log data in a Flume Event.  The content of your data is in the 
 ```
 
 ### Flume Agent 
+![Flume Event](https://github.com/mbkeane/BigDataTechCon/tree/master/images/FlumeAgent.png)
