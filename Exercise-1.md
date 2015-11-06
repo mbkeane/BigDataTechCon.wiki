@@ -1,4 +1,4 @@
-### Flume agent spooling from the file system using Kafka Channel and Kafka Sink
+## Flume agent spooling from the file system using Kafka Channel and Kafka Sink
 
 ![](https://github.com/mbkeane/BigDataTechCon/raw/master/images/Exercise1.png)
 
@@ -47,7 +47,33 @@ Additionally notice the channel is configured to persist to the `spooling_agent_
 cd /tmp/kafka_2.10-0.8.2.2
 bin/kafka-topics.sh --create --zookeeper localhost:2181 --replication-factor 1 --partitions 1 --topic spooling_agent_channel
 bin/kafka-topics.sh --create --zookeeper localhost:2181 --replication-factor 1 --partitions 1 --topic data_in
+
 # Verify the topics were created 
 bin/kafka-topics.sh --list --zookeeper localhost:2181
-
 ```
+Extract the data file in the data directory of your repository
+```
+cd /tmp/BigDataTechCon/data/
+tar -xzvf crime_data.tar.gz
+```
+
+### Running the spooldirAgent Flume agent in your IDE
+Create a run configuration for a spoolingAgent
+Main Class:  
+* org.apache.flume.node.Application
+
+VM Options:  
+* -Dflume.monitoring.type=http
+* -Dflume.monitoring.port=12344
+* -DagentName=spoolingAgent
+* -Dlog4j.configuration=file:/tmp/BigDataTechCon/configs/log4j.properties
+
+VM options pertain to logging only, agentName is repalced in the logging path in log4j.properies
+http monitoring will start a jetty http server with agent metrics on port 12344
+
+Program Arguments:
+* -f /home/mkeane/bigdatatechcon/configs/spoolingAgent.properties
+* -n spoolingAgent
+
+A Flume configuration can have properties for multiple flume agents, -n spoolingAgent is the agent to use from spoolingAgent.properties
+
