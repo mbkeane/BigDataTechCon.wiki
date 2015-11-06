@@ -1,2 +1,53 @@
 ### Flume agent spooling from the file system using Kafka Channel and Kafka Sink
 
+![](https://github.com/mbkeane/BigDataTechCon/raw/master/images/Exercise1.png)
+
+The goal of this exercise is to configure a Flume agent to read from a data file (Flume spooldir source) and use a Kafka topic channel persistence (spooling_agent_source) and a Kafka topic for sink target (data_in).  
+
+Look at the `spoolingAgent.properties` configuration file in the config directory of the tutorial repo
+```
+# /tmp/BigDataTechCon/spoolingAgent.properties
+# Define components of the spooling agent
+spoolingAgent.sources = s1
+spoolingAgent.channels = kafka-channel-1
+spoolingAgent.sinks = kafka-sink-1
+
+# A spooldir source will poll a directory for files to flume
+spoolingAgent.sources.s1.type=spooldir
+# Where you drop files for flume spoolingDir agent to ingest
+spoolingAgent.sources.s1.spoolDir=/tmp/BigDataTechCon/spool
+# What "channel" to persist the read in data too
+spoolingAgent.sources.s1.channels=kafka-channel-1
+
+# Use KafkaChannel for persisting to assure delivery
+# Data pesisted here is stored as a protobuf
+spoolingAgent.channels.kafka-channel-1.type = org.apache.flume.channel.kafka.KafkaChannel
+# Default 
+spoolingAgent.channels.kafka-channel-1.brokerList = localhost:9092
+# Use the spooling_agent_channel kafka topic to persist "transient" data passing through the agent.  
+spoolingAgent.channels.kafka-channel-1.topic = spooling_agent_channel
+spoolingAgent.channels.kafka-channel-1.zookeeperConnect = localhost:2181
+
+# Using a KafkaSink, this wil be the raw text read in
+spoolingAgent.sinks.kafka-sink-1.type = org.apache.flume.sink.kafka.KafkaSink
+# What channel should the sink read from?
+spoolingAgent.sinks.kafka-sink-1.channel = kafka-channel-1
+# Transaction size
+spoolingAgent.sinks.kafka-sink-1.batchSize = 100
+# For failover purposes normally list at least 3 brokers, for demo purposes just 1
+spoolingAgent.sinks.kafka-sink-1.brokerList = localhost:9092
+# What Topic are we sinking to
+spoolingAgent.sinks.kafka-sink-1.topic = data_in
+```
+
+Note the spoolDir property is `/tmp/BigDataTechCon/spool`, this is where the flume agent will look for files to be dropped.  When a file is dropped the spooldir source will read the file, parse each line into a Flume event and put the event on the channel.  Be sure this dictory exists, or modify the property to point to the directory of your choice.  
+
+Additionally notice the channel is configured to persist to the `spooling_agent_channel` topic and the sink is configured to sink to the `data_in` topic.  Open a shell window and create these topics.
+```
+cd /tmp/kafka_2.10-0.8.2.2
+bin/kafka-topics.sh --create --zookeeper localhost:2181 --replication-factor 1 --partitions 1 --topic spooling_agent_channel
+bin/kafka-topics.sh --create --zookeeper localhost:2181 --replication-factor 1 --partitions 1 --topic data_in
+# Verify the topics were created 
+bin/kafka-topics.sh --list --zookeeper localhost:2181
+
+```
