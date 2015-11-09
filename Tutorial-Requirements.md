@@ -10,7 +10,7 @@ In this tutorial I do all the work in /tmp/,  I simply extract hadoop and kafka 
 ### Downloads
 - [x]  Clone and build the Camus repository
 ```
-
+git clone https://github.com/confluentinc/camus.git
 cd /tmp/camus/
 git checkout v1.0.1
 mvn install
