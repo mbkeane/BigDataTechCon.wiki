@@ -74,8 +74,9 @@ VM Options:
 * -DagentName=spoolingAgent
 * -Dlog4j.configuration=file:/tmp/BigDataTechCon/configs/log4j.properties
 
-VM options pertain to logging only, agentName is repalced in the logging path in log4j.properies
-http monitoring will start a jetty http server with agent metrics on port 12344
+The -DagentName option pertains to logging only, agentName is replaced in the logging path in log4j.properies
+
+http monitoring options will start a jetty http server with agent metrics on port 12344
 
 Program Arguments:
 * -f /home/mkeane/bigdatatechcon/configs/spoolingAgent.properties
@@ -83,11 +84,32 @@ Program Arguments:
 
 A Flume configuration can have properties for multiple flume agents, -n spoolingAgent is the agent to use from spoolingAgent.properties
 
+The -f option is specifying what properties file to use to configure the "spoolingAgent" flume agent.
+
+The spooling directory must exist for the Flume agent to start, create the spool directory
+```
+mkdir  /tmp/BigDataTechCon/spool
+```
+
 Execute the spoolingAgent configuration
 
+Open up a browser and view the [metrics port](http://localhost:12344/metrics) configured in the VM options.  
+![](https://github.com/mbkeane/BigDataTechCon/raw/master/images/spoolAgentMetrics.png)
 From a shell window copy data into the spool directory
 ```
 cd /tmp/BigDataTechCon/
 cp /tmp/BigDataTechCon/data/crime_data_1.csv /tmp/BigDataTechCon/spool/.
+```
+
+Refresh your [metrics](http://localhost:12344/metrics) url and see the 50,000 lines in crime_data_1.csv were flumed as flume events (event counters increased).  
+
+Note the completed file was renamed.  Flume will do some book keeping on what files it has sent in the .flumespool directory.  You cannot send the same file twice without error.  
+```
+ls -al /tmp/BigDataTechCon/spool/
+total 10048
+drwxrwxr-x 3 mkeane mkeane     4096 Nov 11 10:51 .
+drwxrwxr-x 9 mkeane mkeane     4096 Nov 11 10:20 ..
+-rw-rw-r-- 1 mkeane mkeane 10274369 Nov 11 10:51 crime_data_1.csv.COMPLETED
+drwxrwxr-x 2 mkeane mkeane     4096 Nov 11 10:51 .flumespool
 ```
 
