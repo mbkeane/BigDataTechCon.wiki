@@ -32,7 +32,7 @@ cd /tmp
 tar -xzvf ~/Downloads/kafka_2.10-0.8.2.2.tgz
 ```
 
-- [x]  Download Hadoop from `http://www.apache.org/dyn/closer.cgi/hadoop/common/hadoop-2.7.1/hadoop-2.7.1.tar.gz`
+- [x]  Download [Hadoop](http://www.apache.org/dyn/closer.cgi/hadoop/common/hadoop-2.7.1/hadoop-2.7.1.tar.gz) (hadoop-2.7.1.tar.gz)
 ```
 cd /tmp
 tar -xzvf ~/Downloads/hadoop-2.7.1.tar.gz
