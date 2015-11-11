@@ -1,5 +1,5 @@
 ### Flume Event
-Flume wraps your log data in a Flume Event.  The content of your data is in the body. The headers map is really just meta data about the contents in the body.  
+Flume wraps your log data in a Flume Event.  The content of your data is in the body. The headers map is really just meta data about the contents in the body.  A Flume Event is placed on Flume flow, a series of Flume agents configured to route the event from source to final destination.  
 ```
 {
         "type":"record",
