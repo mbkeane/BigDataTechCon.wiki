@@ -94,7 +94,9 @@ mkdir  /tmp/BigDataTechCon/spool
 Execute the spoolingAgent configuration
 
 Open up a browser and view the [metrics port](http://localhost:12344/metrics) configured in the VM options.  
+
 ![](https://github.com/mbkeane/BigDataTechCon/raw/master/images/spoolAgentMetrics.png)
+
 From a shell window copy data into the spool directory
 ```
 cd /tmp/BigDataTechCon/
@@ -113,3 +115,6 @@ drwxrwxr-x 9 mkeane mkeane     4096 Nov 11 10:20 ..
 drwxrwxr-x 2 mkeane mkeane     4096 Nov 11 10:51 .flumespool
 ```
 
+This completes exercise 1. 
+
+[Exercise 2 Add a second flume agent with a Kafka source and chained interceptors](https://github.com/mbkeane/BigDataTechCon/wiki/Exercise-2)
