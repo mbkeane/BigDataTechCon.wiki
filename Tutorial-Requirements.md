@@ -26,7 +26,7 @@ cd /tmp/BigDataTechCon/camus
 mvn install
 ```
 
-- [x]  Download [Kafka](https://www.apache.org/dyn/closer.cgi?path=/kafka/0.8.2.2/)
+- [x]  Download [Kafka](http://www.eu.apache.org/dist/kafka/0.8.2.2/) (kafka_2.10-0.8.2.2.tgz)
 ```
 cd /tmp
 tar -xzvf ~/Downloads/kafka_2.10-0.8.2.2.tgz
