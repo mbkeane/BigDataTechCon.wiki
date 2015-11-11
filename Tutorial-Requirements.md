@@ -8,12 +8,12 @@
 In this tutorial I do all the work in /tmp/,  I simply extract hadoop and kafka from /tmp/.  Since /tmp/ is removed each time I reboot nothing is left cluttering up my disk drive when I reboot.  If you are going to continue working with this over time you will want to replace /tmp/ with a more permanent location.  All configurations and paths in this tutorial give explicit full paths (ex /tmp/BigDataTechCon/config/log4j.properties).  If you are running out of someplace other than /tmp/ you  will need to update your paths accordingly.
 
 ### Downloads
-- [x]  Clone and build the Camus repository
+- [x]  Clone and build the Camus repository.  Unfortunately Camus is not in a public maven/nexus repository so this needs to be installed in your local repo.  Additionally the unit tests do not pass for either "stable" release so the install must skip the unit tests
 ```
 git clone https://github.com/confluentinc/camus.git
 cd /tmp/camus/
 git checkout v1.0.1
-mvn install
+mvn install -DskipTests
 
 ```
 - [x]  Clone and build the tutorial repository
