@@ -2,12 +2,12 @@
 
 ![](https://github.com/mbkeane/BigDataTechCon/raw/master/images/Exercise1.png)
 
-The goal of this exercise is to configure a Flume agent to read from a data file (Flume spooldir source) and use a Kafka topic channel persistence (spooling_agent_source) and a Kafka topic for sink target (data_in).  
+The goal of this exercise is to configure a Flume agent to read from a data file (Flume spooldir source) and use a Kafka topic for channel persistence (spooling_agent_source) and a Kafka topic for sink target (data_in).  
 
 Look at the `spoolingAgent.properties` configuration file in the config directory of the tutorial repo
 ```
 # /tmp/BigDataTechCon/spoolingAgent.properties
-# Define components of the spooling agent
+# Define components of the spooling agent - really just giving names to the components configured below
 spoolingAgent.sources = s1
 spoolingAgent.channels = kafka-channel-1
 spoolingAgent.sinks = kafka-sink-1
@@ -19,24 +19,30 @@ spoolingAgent.sources.s1.spoolDir=/tmp/BigDataTechCon/spool
 # What "channel" to persist the read in data too
 spoolingAgent.sources.s1.channels=kafka-channel-1
 
+# Configure the "kafka-channel-1" channel 
 # Use KafkaChannel for persisting to assure delivery
-# Data pesisted here is stored as a protobuf
+# Data persisted here is stored as a protobuf
 spoolingAgent.channels.kafka-channel-1.type = org.apache.flume.channel.kafka.KafkaChannel
-# Default 
+# KafkaChannels must configure at least 1 kafka broker, typically multiple for high 
+# availability.  For this tutorial we only started a single broker on localhost:9090
+# This is a comma separated list of <host>:<port>
 spoolingAgent.channels.kafka-channel-1.brokerList = localhost:9092
 # Use the spooling_agent_channel kafka topic to persist "transient" data passing through the agent.  
 spoolingAgent.channels.kafka-channel-1.topic = spooling_agent_channel
+# Kafka channel requires at least one zookeeper instance, again this tutorial we only started a single
+# zookeeper.  This is a comma separated list of <host>:<port>
 spoolingAgent.channels.kafka-channel-1.zookeeperConnect = localhost:2181
 
-# Using a KafkaSink, this wil be the raw text read in
+# Configure the "kafka-sink-1" sink as a KafkaSink
 spoolingAgent.sinks.kafka-sink-1.type = org.apache.flume.sink.kafka.KafkaSink
-# What channel should the sink read from?
+# Configure the "kafka-sink-1" sink to consume from the "kafka-channel-1" channel tied to the
+# spooling_agent_channel topic above.
 spoolingAgent.sinks.kafka-sink-1.channel = kafka-channel-1
 # Transaction size
 spoolingAgent.sinks.kafka-sink-1.batchSize = 100
 # For failover purposes normally list at least 3 brokers, for demo purposes just 1
 spoolingAgent.sinks.kafka-sink-1.brokerList = localhost:9092
-# What Topic are we sinking to
+# Configure the "kafka-sink-1" sink to be a producer to the "data_in" topic
 spoolingAgent.sinks.kafka-sink-1.topic = data_in
 ```
 
