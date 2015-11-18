@@ -115,6 +115,13 @@ drwxrwxr-x 9 mkeane mkeane     4096 Nov 11 10:20 ..
 drwxrwxr-x 2 mkeane mkeane     4096 Nov 11 10:51 .flumespool
 ```
 
+Verify data from /tmp/BigDataTechCon/data/crime_data_1.csv is now in the "data_in" topic by using the console consumer to view the topic.  (The console consumer will hang waiting on new data, use ctrl-c to break out). 
+
+```
+cd /tmp/kafka_2.10-0.8.2.2
+bin/kafka-console-consumer.sh --zookeeper localhost:2181 --topic data_in --from-beginning
+```
+
 This completes exercise 1. 
 
 [Exercise 2 Add a second flume agent with a Kafka source and chained interceptors](https://github.com/mbkeane/BigDataTechCon/wiki/Exercise-2)
