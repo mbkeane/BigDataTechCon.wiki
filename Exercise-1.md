@@ -79,7 +79,7 @@ The -DagentName option pertains to logging only, agentName is replaced in the lo
 http monitoring options will start a jetty http server with agent metrics on port 12344
 
 Program Arguments:
-* -f /home/mkeane/bigdatatechcon/configs/spoolingAgent.properties
+* -f /tmp/BigDataTechCon/configs/spoolingAgent.properties
 * -n spoolingAgent
 
 A Flume configuration can have properties for multiple flume agents, -n spoolingAgent is the agent to use from spoolingAgent.properties
