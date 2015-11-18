@@ -82,4 +82,29 @@ Program Arguments:
 
 Execute the interceptorAgent configuration
 
-Open up a browser and view the [metrics port](http://localhost:12345/metrics) configured in the VM options.  
+Open up a browser and view the [metrics port](http://localhost:12345/metrics) configured in the VM options.  Notice the EventReceivedCount for SOURCE.kafka-source-1 is 0.  The source did not include the 50,000 lines Flumed in [Exercise 1](https://github.com/mbkeane/BigDataTechCon/wiki/Exercise-1).  
+
+Copy an additional data file to the spool directory
+```
+cp /tmp/BigDataTechCon/data/crime_data_2.csv /tmp/BigDataTechCon/spool/.
+```
+
+Refresh the flume agent metrics pages.  Note how the spoolingAgent now has accepted 100,000 events and the interceptorAgent now has accepted 50,000 events.  
+
+Verify data from /tmp/BigDataTechCon/data/crime_data_2.csv is now in the "filtered_data" topic by using the console consumer to view the topic.  Note how the "filtered_data" topic only has columns 1, 4 and 7 from crime_data_2.csv as configured in interceptorAgent.properties
+
+```
+cd /tmp/kafka_2.10-0.8.2.2
+bin/kafka-console-consumer.sh --zookeeper localhost:2181 --topic filtered_data --from-beginning
+```
+
+Stop the interceptorAgent.  Add break points in your IDE in the "intercept" method of ColumnFilterInterceptor.java and DeleteTopicHeaderInterceptor.java.  Execute the interceptorAgent run configuration in debug mode.  
+
+Copy an additional data file to the spool directory
+```
+cp /tmp/BigDataTechCon/data/crime_data_3.csv /tmp/BigDataTechCon/spool/.
+```
+
+Step through the DeleteTopicHeaderInterceptor interceptor and see how the "topic" header is removed.  Step through the ColumnFilterInterceptor interceptor and see how the columns are filtered.  
+
+This completes exercise 2.  At this point you should be somewhat comfortable running a basic flume flow from your IDE.  This will also server you well to debug more complex flume flows.  
