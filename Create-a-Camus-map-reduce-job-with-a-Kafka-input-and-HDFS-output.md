@@ -26,7 +26,7 @@ Review the CsvMessageDecoder class included in the camus project.  In [Exercise 
 
 In `/tmp/camus/camus-example/src/main/resources/camus.properties` there is a detailed Camus properties example.  Included in `/tmp/BigDataTechCon/configs/camus.properties` is a stripped down properties file for  this tutorial.  
 
-Key properties from `/tmp/BigDataTechCon/configs/camus.properties` 
+Key properties from `/tmp/BigDataTechCon/configs/camus.properties`:
 ```
 # For this tutorial we are running in job in local mode, no Hadoop cluster needed.  These
 # properties enable this
@@ -72,3 +72,7 @@ alert.email.addresses=
 alert.email.subject=BigDataTechCon Camus Job
 alert.email.sender=Camus@conversantmedia.com
 ```
+Be sure to put in your email address. 
+
+In this tutorial we are only running in local mode, so we do not need a hadoop cluster to submit the job to, a hadoop client will do.  We extracted one in [Tutorial Requirements](https://github.com/mbkeane/BigDataTechCon/wiki/Tutorial-Requirements) so we are ready to run our first Camus job.  
+
