@@ -6,4 +6,4 @@
 
 [Camus](http://docs.confluent.io/1.0/camus/docs/intro.html)
 
-[City of Chicago Crime Data](Camus  - http://docs.confluent.io/1.0/camus/docs/intro.html)
+[City of Chicago Crime Data](https://data.cityofchicago.org/Public-Safety/Crimes-One-year-prior-to-present/x2n5-8w5q)
