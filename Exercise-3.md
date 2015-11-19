@@ -1,3 +1,5 @@
+### Editing Create a Camus map reduce job with a Kafka input and HDFS output
+
 Open the camus maven project included in the tutorial repository in your IDE
 
 As mentioned in the [README.md](https://github.com/mbkeane/BigDataTechCon) Camus out of the box expects the payload of every KafkaMessage to be a serialized Avro object prefixed with an integer schema version. However to implement a Camus job to work with our tutorial "filtered_data" Kafka topic (CSV data) we simply need to make a concrete implementation of the MessageDecoder abstract class which has a single abstract method, decode.  
@@ -100,3 +102,7 @@ etl.execution.history.path=/tmp/camus_jobs/filtered_data/history
 ```
 
 Recursively deleting the contents of `/tmp/camus_jobs/filtered_data` will delete all the book keeping.  Re-running the Camus job after deleting the history/book keeping will result in the entire topic being pulled again.  
+
+This completes exercise 3. 
+
+[Exercise 4 Debug and Camu map reduce job](https://github.com/mbkeane/BigDataTechCon/wiki/Exercise-4)
