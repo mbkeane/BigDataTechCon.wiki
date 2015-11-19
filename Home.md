@@ -11,3 +11,5 @@
 [Exercise 3 Use Camus to pull data from Kafka to HDFS](https://github.com/mbkeane/BigDataTechCon/wiki/Exercise-3)
 
 [Exercise 4 Debug and Camu map reduce job](https://github.com/mbkeane/BigDataTechCon/wiki/Exercise-4)
+ 
+[Useful Links](https://github.com/mbkeane/BigDataTechCon/wiki/Useful-links)
