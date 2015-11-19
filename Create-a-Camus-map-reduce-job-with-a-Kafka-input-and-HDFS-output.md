@@ -76,3 +76,27 @@ Be sure to put in your email address.
 
 In this tutorial we are only running in local mode, so we do not need a hadoop cluster to submit the job to, a hadoop client will do.  We extracted one in [Tutorial Requirements](https://github.com/mbkeane/BigDataTechCon/wiki/Tutorial-Requirements) so we are ready to run our first Camus job.  
 
+In a shell window run a hadoop job using the jar file from building the camus project as part of this tutorial. 
+```
+cd /tmp/hadoop-2.7.1
+bin/hadoop jar /tmp/BigDataTechCon/camus/target/camus-tutorial.jar -P /tmp/BigDataTechCon/configs/camus.properties -Dlog4j.configuration=/tmp/BigDataTechCon/configs/target/log4j.properties
+```
+
+Verify the Camus job successfully pulled the data from Kafka to HDFS (in this example local disk)
+```
+ls -R /tmp/tutorial/filtered_data/daily
+```
+
+If you view one of the files you will find the date of the contents match the data of the data in the file.  
+
+Delete all the data in /tmp/tutorial (recursively) and run the Camus job again.  Notice no data was pulled.  This is because Camus has done book keeping to track what data has already been pulled from Kafka.  Unless new data is put in the "filtered_data" topic the Camus job will not pull any additional data.  
+
+In `/tmp/BigDataTechCon/configs/tmp/BigDataTechCon/configs/camus.properties` you will find the properties for where Camus does the book keeping to track what data has been pulled from the Kafka topics.  
+```
+# HDFS location where you want to keep execution files, i.e. offsets, error logs, and count files
+etl.execution.base.path=/tmp/camus_jobs/filtered_data
+# where completed Camus job output directories are kept, usually a sub-dir in the base.path
+etl.execution.history.path=/tmp/camus_jobs/filtered_data/history
+```
+
+Recursively deleting the contents of `/tmp/camus_jobs/filtered_data` will delete all the book keeping.  Re-running the Camus job after deleting the history/book keeping will result in the entire topic being pulled again.  
